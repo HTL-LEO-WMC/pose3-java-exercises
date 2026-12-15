@@ -1,0 +1,9 @@
+name;className;city;score;courses
+Alice;4AHIF;Linz;59;Java,Math
+Bob;4AHIF;Wels;71;Java,English
+Charlie;4BHIF;Linz;92;Java,Math,Physics
+Diana;4BHIF;Steyr;43;English
+Emilie;4AHIF;Linz;85;Math,Physics
+Frank;4BHIF;Wels;17;Java
+Grace;4AHIF;Leonding;88;Java,Math
+Heinz;4BHIF;Linz;66;Physics,English

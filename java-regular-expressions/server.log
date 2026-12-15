@@ -1,0 +1,18 @@
+2026-09-22 08:00:01 INFO  Server started on 0.0.0.0:8080
+2026-09-22 08:00:05 INFO  Login ok user=ada.lovelace@htl-leonding.at from 10.0.0.15
+2026-09-22 08:01:12 WARN  Slow query 1532 ms from 10.0.0.15
+2026-09-22 08:02:40 ERROR Login failed user=grace@example.com from 192.168.1.20
+2026-09-22 08:02:41 ERROR Login failed user=grace@example.com from 192.168.1.20
+2026-09-22 08:03:00 INFO  Callback requested phone=+43 732 123456
+2026-09-22 08:03:30 DEBUG Cache hit key=user:42
+2026-09-22 08:04:02 INFO  Order 4711 confirmed, the the total is 1999
+--- log rotated ---
+2026-09-22 08:05:00 WARN  Disk usage 91 percent on /var/log
+2026-09-22 08:05:30 INFO  Callback requested phone=0043 732 12 3456
+2026-09-22 08:06:00 INFO  Callback requested phone=abc1234567
+2026-09-22 08:06:30 INFO  Callback requested phone=(0732) 123-4567
+2026-09-22 08:07:15 ERROR Timeout connecting to 203.0.113.7:5432
+2026-09-22 08:08:00 INFO  Login ok user=linus@kernel.org from 198.51.100.3
+2026-09-22 08:09:00 DEBUG Cache miss key=user:43
+2026-09-22 08:09:30 INFO  Callback requested phone=12345
+2026-09-22 08:10:00 INFO  Server stopping

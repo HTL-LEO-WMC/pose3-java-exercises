@@ -1,0 +1,24 @@
+# Java
+*.class
+*.jar
+!gradle-wrapper.jar
+!maven-wrapper.jar
+hs_err_pid*
+out/
+
+# Maven, Gradle
+target/
+build/
+.gradle/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# OS
+.DS_Store
+Thumbs.db
