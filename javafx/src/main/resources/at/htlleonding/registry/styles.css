@@ -1,1 +1,33 @@
-/* step 3 fills this file */
+/* the root node of every scene that adds this stylesheet */
+.root {
+    -fx-font-family: "Segoe UI", "Noto Sans", sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: #f4f6f8;
+}
+
+/* by id: one node */
+#title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f3a5f;
+}
+
+/* by type: every button, plus a pseudo class */
+.button {
+    -fx-background-color: #1f3a5f;
+    -fx-text-fill: white;
+    -fx-background-radius: 4;
+}
+
+.button:hover {
+    -fx-background-color: #2f5a8f;
+}
+
+.button:disabled {
+    -fx-opacity: 0.5;
+}
+
+#nameField {
+    -fx-border-color: #1f3a5f;
+    -fx-border-radius: 4;
+}

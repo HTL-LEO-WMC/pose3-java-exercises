@@ -1,6 +1,7 @@
 package at.htlleonding.patterns.mvc;
 
 import at.htlleonding.patterns.drinks.Drink;
+import at.htlleonding.patterns.spotting.PricingStrategy;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -11,6 +12,12 @@ public class Order {
     private final List<Drink> mItems = new ArrayList<>();
     private final List<Runnable> mListeners = new ArrayList<>();
     private boolean mPaid;
+    private PricingStrategy mPricing = PricingStrategy.regular();   // extension 1: Strategy
+
+    public void setPricing(PricingStrategy pricing) {
+        mPricing = pricing;
+        changed();
+    }
 
     public void addListener(Runnable listener) {
         mListeners.add(listener);
@@ -39,7 +46,7 @@ public class Order {
     public double getTotal() {
         double sum = 0;
         for (Drink drink : mItems) {
-            sum += drink.getPrice();
+            sum += mPricing.priceOf(drink);
         }
         return sum;
     }

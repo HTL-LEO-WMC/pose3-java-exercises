@@ -1,7 +1,8 @@
 package at.htlleonding.library;
 
-// Step 2 adds equals, hashCode and Comparable. Until then two Books are never equal.
-public class Book {
+import java.util.Objects;
+
+public class Book implements Comparable<Book> {
 
     private final String mIsbn;
     private final String mTitle;
@@ -22,6 +23,24 @@ public class Book {
     public String getAuthor() { return mAuthor; }
     public int getYear() { return mYear; }
     public Genre getGenre() { return mGenre; }
+
+    @Override
+    public int compareTo(Book other) {              // natural order: by title
+        return mTitle.compareTo(other.mTitle);
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Book book = (Book) o;
+        return Objects.equals(mIsbn, book.mIsbn);   // two books are equal when the ISBN is
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(mIsbn);                 // the SAME field as equals
+    }
 
     @Override
     public String toString() {

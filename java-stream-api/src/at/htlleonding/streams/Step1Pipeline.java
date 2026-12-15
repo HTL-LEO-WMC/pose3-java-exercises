@@ -22,8 +22,18 @@ public class Step1Pipeline {
         return names;
     }
 
+    // the same question as a pipeline: source, two stateless and one stateful intermediate, terminal
+    static List<String> namesAbove(List<Student> students, int minScore) {
+        return students.stream()
+                       .filter(s -> s.score() >= minScore)
+                       .sorted(Comparator.comparingInt(Student::score).reversed())
+                       .map(Student::name)
+                       .toList();
+    }
+
     public static void main(String[] args) {
         List<Student> students = Students.sample();
         System.out.println("loop:   " + namesAboveWithLoop(students, 70));
+        System.out.println("stream: " + namesAbove(students, 70));
     }
 }
