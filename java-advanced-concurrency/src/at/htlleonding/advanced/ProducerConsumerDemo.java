@@ -5,7 +5,7 @@ import java.util.concurrent.atomic.AtomicLong;
 /**
  * Given in the starter code: runs producers and consumers against any Buffer implementation and
  * checks that every item arrived exactly once. Usage: ProducerConsumerDemo <buffer> [producers consumers itemsPerProducer]
- * where <buffer> is monitor, semaphore, brokensemaphore, polling, condition or queue.
+ * where <buffer> is monitor, semaphore, polling, condition or queue.
  */
 public class ProducerConsumerDemo {
 
@@ -22,8 +22,8 @@ public class ProducerConsumerDemo {
         AtomicLong sum = new AtomicLong();
         AtomicLong count = new AtomicLong();
 
-        Watchdog.start(3000);                                  // reports a monitor deadlock
-        Watchdog.exitAfter(60_000, "gave up after 60 seconds: something hangs without a deadlock");
+        Watchdog.start(3000);                                  // reports a lock deadlock
+        Watchdog.exitWhenStuck(count::get, 3000);              // reports a hang that is not one
 
         long start = System.nanoTime();
         Thread[] threads = new Thread[producers + consumers];
@@ -77,7 +77,6 @@ public class ProducerConsumerDemo {
         return switch (kind) {
             case "monitor" -> new MonitorBuffer<>(CAPACITY);
             case "semaphore" -> new SemaphoreBuffer<>(CAPACITY);
-            case "brokensemaphore" -> new BrokenSemaphoreBuffer<>(CAPACITY);
             case "polling" -> new PollingBuffer<>(CAPACITY);
             case "condition" -> new ConditionBuffer<>(CAPACITY);
             case "queue" -> new QueueBuffer<>(CAPACITY);

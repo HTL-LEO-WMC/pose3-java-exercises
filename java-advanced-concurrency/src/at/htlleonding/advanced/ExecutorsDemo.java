@@ -29,7 +29,7 @@ public class ExecutorsDemo {
             for (Future<Integer> f : results) {
                 total += f.get();                                            // blocks until that task is done
             }
-            System.out.printf("primes below 4,000,000: %,d in %,d ms%n", total, (System.nanoTime() - start) / 1_000_000);
+            System.out.printf("primes below %,d: %,d in %,d ms%n", 16 * chunk, total, (System.nanoTime() - start) / 1_000_000);
 
             Future<Integer> failing = pool.submit(() -> Integer.parseInt("not a number"));
             try {

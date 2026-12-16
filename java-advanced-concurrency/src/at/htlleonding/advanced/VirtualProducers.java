@@ -3,6 +3,7 @@ package at.htlleonding.advanced;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /** Version 6: ten thousand producers, each blocking on a slow "network call", as virtual threads. */
@@ -27,7 +28,7 @@ public class VirtualProducers {
             for (int i = 0; i < CONSUMERS; i++) {
                 vt.submit(() -> {
                     while (processed.get() < PRODUCERS) {
-                        Integer order = orders.poll(100, java.util.concurrent.TimeUnit.MILLISECONDS);
+                        Integer order = orders.poll(100, TimeUnit.MILLISECONDS);
                         if (order != null) {
                             processed.incrementAndGet();
                         }

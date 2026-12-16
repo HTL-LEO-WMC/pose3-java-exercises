@@ -3,6 +3,7 @@ package at.htlleonding.advanced;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Consumer;
 
 /** Step: ConcurrentHashMap. Thread-safe methods, and a two-line sequence that is still a race. */
 public class WordCount {
@@ -26,7 +27,7 @@ public class WordCount {
         System.out.println("merge:        " + merged + " total " + total(merged) + " of " + expectedTotal);
     }
 
-    static void runThreads(java.util.function.Consumer<String> count) throws InterruptedException {
+    static void runThreads(Consumer<String> count) throws InterruptedException {
         List<Thread> threads = new ArrayList<>();
         for (int t = 0; t < THREADS; t++) {
             Thread thread = new Thread(() -> {

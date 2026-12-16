@@ -2,6 +2,7 @@ package at.htlleonding.advanced;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.ThreadFactory;
 
 /** Step: N platform threads versus N virtual threads, each sleeping one second. Usage: ThreadExperiment [N] */
 public class ThreadExperiment {
@@ -16,7 +17,7 @@ public class ThreadExperiment {
         System.out.println(run(n, Thread.ofVirtual().factory()));
     }
 
-    static String run(int n, java.util.concurrent.ThreadFactory factory) throws InterruptedException {
+    static String run(int n, ThreadFactory factory) throws InterruptedException {
         long start = System.nanoTime();
         List<Thread> threads = new ArrayList<>(n);
         try {
